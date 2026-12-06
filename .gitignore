@@ -1,0 +1,22 @@
+.env
+.local-playlist-preferences.md
+client_secret*.json
+oauth-client*.json
+*.p8
+.DS_Store
+node_modules/
+spotify-search-cache.json
+
+# local data (takeout, playlists, reports)
+data/
+
+# Private listener data and local operational artifacts
+.local-playlist-preferences.md
+*.p8
+client_secret*.json
+oauth-client*.json
+data/
+spotify-search-cache.json
+runner-session
+jobs.json
+progress.log

@@ -1,0 +1,181 @@
+/* Account pages. Same dark screen and violet accent as the landing hero. */
+
+body.mm-auth-page {
+  color-scheme: dark;
+  --canvas: #07070d;
+  --ink: #f7f7fb;
+  --muted: rgba(247, 247, 251, 0.72);
+  --line: rgba(255, 255, 255, 0.16);
+  --accent: #c4b5fd;
+  --accent-ink: #1c1c1e;
+  --accent-strong: #5b35f5;
+  --soft: rgba(255, 255, 255, 0.06);
+  --good: #7ddea8;
+  --danger: #ff9a9a;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", system-ui, "Helvetica Neue", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "PingFang SC", "Hiragino Sans", "Noto Sans SC", "Noto Sans JP", "Source Han Sans", sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.5;
+  background:
+    radial-gradient(520px 420px at 12% 18%, rgba(255, 45, 45, 0.35), transparent 60%),
+    radial-gradient(640px 480px at 88% 8%, rgba(91, 53, 245, 0.7), transparent 62%),
+    radial-gradient(420px 320px at 70% 90%, rgba(29, 185, 84, 0.22), transparent 64%),
+    var(--canvas);
+}
+
+body.mm-auth-page,
+body.mm-auth-page *,
+.mm-account,
+.mm-account * { box-sizing: border-box; }
+body.mm-auth-page a { color: inherit; }
+body.mm-auth-page :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+body.mm-auth-page .site-header {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+body.mm-auth-page .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  font-size: 20px;
+  text-decoration: none;
+}
+body.mm-auth-page .brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #fb5c74, #6b4dff);
+  color: #fff;
+}
+body.mm-auth-page .brand-mark svg { width: 18px; height: 18px; }
+body.mm-auth-page .header-nav { display: flex; align-items: center; gap: 8px; }
+body.mm-auth-page .text-link { text-decoration: none; font-weight: 600; padding: 8px 12px; }
+body.mm-auth-page .btn,
+.mm-auth-submit,
+.mm-account-button,
+.mm-account-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  font: 600 15px var(--font);
+  text-decoration: none;
+  cursor: pointer;
+}
+body.mm-auth-page .btn-primary { background: var(--accent); color: var(--accent-ink); }
+.mm-auth-submit { width: 100%; background: var(--accent); color: var(--accent-ink); }
+.mm-auth-submit[disabled] { opacity: 0.65; cursor: wait; }
+
+body.mm-auth-page main {
+  width: min(480px, calc(100% - 32px));
+  margin: 24px auto 48px;
+}
+.mm-auth-card {
+  padding: 28px 28px 22px;
+  border-radius: 22px;
+  background: rgba(18, 18, 28, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+.mm-auth-card h1 {
+  margin: 0 0 8px;
+  font-size: clamp(32px, 5vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+.mm-auth-card p, .mm-auth-note { margin: 0 0 18px; color: var(--muted); }
+.mm-auth-form { display: grid; gap: 12px; }
+.mm-auth-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.mm-auth-form input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink);
+  font: inherit;
+}
+.mm-auth-links { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 14px; }
+.mm-auth-links a, .mm-auth-foot a { font-weight: 600; }
+.mm-auth-message {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--soft);
+}
+.mm-auth-message.is-error { background: rgba(196, 64, 64, 0.24); color: var(--danger); }
+.mm-auth-message.is-good { background: rgba(48, 168, 104, 0.2); color: var(--good); }
+.mm-auth-foot { margin: 22px 0 0; font-size: 14px; color: var(--muted); }
+
+.mm-account { display: flex; align-items: center; gap: 8px; }
+.mm-account-email {
+  max-width: 28vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+}
+.mm-account-link:not(.is-quiet) {
+  background: var(--accent, #5b35f5);
+  color: var(--accent-ink, #ffffff);
+}
+.mm-account-button.is-quiet, .mm-account-link.is-quiet {
+  min-height: 40px;
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong, rgba(255, 255, 255, 0.28));
+}
+.hero-screen .mm-account-email,
+.hero-screen .mm-account-button.is-quiet,
+.hero-screen .mm-account-link.is-quiet {
+  color: #f7f7fb;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+.hero-screen .mm-account-link:not(.is-quiet) {
+  background: #ffffff;
+  color: #14141c;
+}
+.header-nav > [hidden],
+.header-nav:has(#mm-account-menu .mm-account) > a[href="/signin"],
+.header-nav:has(#mm-account-menu .mm-account) > a[href="/signup"] {
+  display: none;
+}
+.topbar .mm-account-button,
+.topbar .mm-account-link {
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  body.mm-auth-page .site-header { width: min(1180px, calc(100% - 28px)); }
+  .mm-account-email { display: none; }
+  .mm-auth-card { padding: 22px 18px; }
+}

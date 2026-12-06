@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1c1e" media="(prefers-color-scheme: dark)">
+  <title>Library — migrate</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="app">
+    <aside class="rail">
+      <a class="brand" href="#home" data-nav="home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M7 6.5h8.5A2.5 2.5 0 0 1 18 9v8.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><rect x="5" y="8.5" width="10.5" height="10" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+        </span>
+        <span>migrate</span>
+      </a>
+      <nav class="rail-nav" aria-label="Main">
+        <button class="nav-item active" type="button" data-nav="home" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Start
+        </button>
+        <button class="nav-item" type="button" data-nav="library">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          Playlists
+        </button>
+        <button class="nav-item" type="button" data-nav="sort">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="17" cy="12" r="1.4" fill="currentColor"/><circle cx="14" cy="17" r="1.4" fill="currentColor"/></svg>
+          Sort &amp; Audit
+        </button>
+        <button class="nav-item" type="button" data-nav="migrate">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Migrate
+        </button>
+        <button class="nav-item" type="button" data-nav="history">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v4.5l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          History
+        </button>
+      </nav>
+      <ol class="rail-steps">
+        <li><button type="button" data-step="1" data-go="home"><span>1</span>Source</button></li>
+        <li><button type="button" data-step="2" data-go="library"><span>2</span>Playlists</button></li>
+        <li><button type="button" data-step="3" data-go="sort"><span>3</span>Sort</button></li>
+        <li><button type="button" data-step="4" data-go="migrate"><span>4</span>Review</button></li>
+        <li><button type="button" data-step="5" data-go="migrate"><span>5</span>Move</button></li>
+        <li><button type="button" data-step="6" data-go="history"><span>6</span>Undo</button></li>
+      </ol>
+      <div class="rail-bottom">
+        <div class="avatar" aria-hidden="true">♪</div>
+        <div>
+          <b>Local session</b>
+          <small>Tokens stay on this computer</small>
+        </div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <nav class="wizard" aria-label="Transfer steps">
+          <button type="button" data-step="1" data-go="home"><span>1</span>Source</button>
+          <button type="button" data-step="2" data-go="library"><span>2</span>Playlists</button>
+          <button type="button" data-step="3" data-go="sort"><span>3</span>Sort</button>
+          <button type="button" data-step="4" data-go="migrate"><span>4</span>Review</button>
+          <button type="button" data-step="5" data-go="migrate"><span>5</span>Move</button>
+          <button type="button" data-step="6" data-go="history"><span>6</span>Undo</button>
+        </nav>
+        <div class="breadcrumbs sr-only">Workspace <span aria-hidden="true">/</span> <b id="crumb-view">Start</b></div>
+        <div class="top-actions">
+          <span class="status-pill" id="db-status-note">Database: local cache</span>
+          <span class="help">Private by default</span>
+          <div id="mm-account-menu"></div>
+        </div>
+      </header>
+      <nav class="mobile-steps" aria-label="Steps">
+        <button type="button" data-step="1" data-go="home">Source</button>
+        <button type="button" data-step="2" data-go="library">Playlists</button>
+        <button type="button" data-step="3" data-go="sort">Sort</button>
+        <button type="button" data-step="4" data-go="migrate">Review</button>
+        <button type="button" data-step="5" data-go="migrate">Move</button>
+        <button type="button" data-step="6" data-go="history">Undo</button>
+      </nav>
+      <main id="main" tabindex="-1">
+        <section class="view" id="view-home" data-view="home">
+          <header class="hero">
+            <p class="eyebrow">Playlist transfer</p>
+            <h1>Move the music.<br>Review every match.</h1>
+            <p class="lede">Bring playlists from YouTube Music, Spotify, QQ Music, NetEase, or a file into a private Spotify or Apple Music playlist. Nothing is written until you accept the matches.</p>
+          </header>
+          <section class="route-stage" aria-labelledby="route-stage-title">
+            <h2 id="route-stage-title" class="sr-only">Source and destination</h2>
+            <div class="route-col">
+              <p class="step-label"><span>From</span> Where the playlists are</p>
+              <div class="logo-grid" role="group" aria-label="Source">
+                <button type="button" class="svc-tile is-selected" data-pick-source="youtube">
+                  <span class="svc-logo yt" aria-hidden="true"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#ff2d2d"/><path d="M20 15.5v17l15-8.5z" fill="#fff"/></svg></span>
+                  <span class="svc-copy"><b>YouTube Music</b><small>Google account</small></span>
+                </button>
+                <button type="button" class="svc-tile" data-pick-source="spotify">
+                  <span class="svc-logo sp" aria-hidden="true"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#1db954"/><path d="M15 32V22M24 32V16M33 32V24" stroke="#06210f" stroke-width="3.2" stroke-linecap="round"/></svg></span>
+                  <span class="svc-copy"><b>Spotify</b><small>Your playlists</small></span>
+                </button>
+                <button type="button" class="svc-tile" data-pick-source="file">
+                  <span class="svc-logo file" aria-hidden="true"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#2c2c2e"/><path d="M16 18h7l3 3h6v13H16z" fill="none" stroke="#fff" stroke-width="2"/></svg></span>
+                  <span class="svc-copy"><b>CSV or JSON</b><small>Files on this computer</small></span>
+                </button>
+                <button type="button" class="svc-tile" data-pick-source="qq">
+                  <span class="svc-logo qq" aria-hidden="true"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#ffc400"/><text x="24" y="32" text-anchor="middle" font-size="22" font-family="ui-sans-serif, system-ui" font-weight="700" fill="#1d1d1f">Q</text></svg></span>
+                  <span class="svc-copy"><b>QQ Music</b><small>Playlist link</small></span>
+                </button>
+                <button type="button" class="svc-tile" data-pick-source="netease">
+                  <span class="svc-logo ne" aria-hidden="true"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#e10600"/><text x="24" y="32" text-anchor="middle" font-size="20" font-family="ui-sans-serif, system-ui" font-weight="700" fill="#fff">云</text></svg></span>
+                  <span class="svc-copy"><b>NetEase</b><small>Pasted track list</small></span>
+                </button>
+              </div>
+            </div>
+            <div class="route-bridge" aria-hidden="true"><span>→</span></div>
+            <div class="route-col">
+              <p class="step-label"><span>To</span> Where they should land</p>
+              <div class="logo-grid logo-grid-dest" role="group" aria-label="Destination">
+                <button type="button" class="svc-tile is-selected" data-pick-destination="spotify">
+                  <span class="svc-logo sp" aria-hidden="true"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#1db954"/><path d="M15 32V22M24 32V16M33 32V24" stroke="#06210f" stroke-width="3.2" stroke-linecap="round"/></svg></span>
+                  <span class="svc-copy"><b>Spotify</b><small>Private playlist</small></span>
+                </button>
+                <button type="button" class="svc-tile" data-pick-destination="apple">
+                  <span class="svc-logo am" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><linearGradient id="amg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb5c74"/><stop offset="1" stop-color="#6b4dff"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#amg)"/><path d="M22 14v14.5a4.2 4.2 0 1 1-2.2-3.7V14H30" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <span class="svc-copy"><b>Apple Music</b><small>Library playlist</small></span>
+                </button>
+              </div>
+              <p class="route-now" id="route-pair-label">YouTube Music → Spotify</p>
+            </div>
+          </section>
+          <ul class="trust-row">
+            <li><b>No passwords</b><span>Sign-in stays on Google, Spotify, and Apple.</span></li>
+            <li><b>Source is read</b><span>The library you copy from is not edited.</span></li>
+            <li><b>Private by default</b><span>New Spotify playlists are private.</span></li>
+            <li><b>Undo asks first</b><span>Spotify rollback is confirmed before it runs.</span></li>
+          </ul>
+          <div class="hero-actions">
+            <button type="button" class="primary-btn hero-cta" data-nav="library">Choose playlists <span>→</span></button>
+            <button type="button" class="secondary-btn" data-nav="sort">Sort a playlist first</button>
+          </div>
+        </section>
+
+        <section class="view" id="view-library" data-view="library" hidden>
+          <header class="page-head">
+            <p class="eyebrow">Step 2 · Playlists</p>
+            <h1>Choose what to move</h1>
+            <p class="lede">Connect the source if it asks, then pick a playlist. Covers show when the service sends artwork.</p>
+            <p class="quiet-note">Local session. Account tokens stay in server memory. The source library is only read.</p>
+          </header>
+
+          <section class="panel consent-panel" aria-labelledby="consent-title">
+            <div class="consent-row">
+              <div>
+                <h2 id="consent-title">Before you connect</h2>
+                <label for="policy-consent">
+                  <input id="policy-consent" type="checkbox">
+                  <span>I agree to the <a href="/terms.html" target="_blank" rel="noreferrer">Terms</a> and have read the <a href="/privacy.html" target="_blank" rel="noreferrer">Privacy Policy</a>.</span>
+                </label>
+              </div>
+              <small>Required before connecting an account</small>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="connect-title">
+            <div class="card-head">
+              <div>
+                <p class="step-label"><span>01</span> Connect</p>
+                <h2 id="connect-title">Services</h2>
+              </div>
+              <p class="secure">No passwords are shared</p>
+            </div>
+            <div class="connections" id="connections">
+              <article class="service-box provider-box">
+                <p class="service-kicker">YouTube Music source</p>
+                <div class="provider-row">
+                  <span class="service-mark youtube" aria-hidden="true">▶</span>
+                  <div class="provider-title"><b>YouTube Music</b><small id="google-account">Not connected</small></div>
+                  <a class="connect provider-connect" data-provider="youtube" href="/auth/google/start" id="google-connect">Connect Google account ↗</a>
+                </div>
+              </article>
+              <article class="service-box provider-box">
+                <p class="service-kicker">Spotify destination</p>
+                <div class="provider-row">
+                  <span class="service-mark spotify" aria-hidden="true">●</span>
+                  <div class="provider-title"><b>Spotify</b><small id="spotify-account">Not connected</small></div>
+                  <a class="connect provider-connect" data-provider="spotify" href="/auth/spotify/start" id="spotify-connect">Connect Spotify ↗</a>
+                </div>
+                <details class="byoc-details" id="spotify-byoc-panel">
+                  <summary>Use your own Spotify Client ID <span id="spotify-client-badge"></span></summary>
+                  <p class="byoc-note">Spotify Development Mode caps a single Client ID at 5 users and shares one quota bucket. Paste your own <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noreferrer">Spotify Dashboard</a> Client ID (no secret needed; add redirect URI <code id="spotify-redirect-hint">http://127.0.0.1:8787/auth/spotify/callback</code>) for an isolated quota.</p>
+                  <div class="byoc-controls">
+                    <input id="spotify-client-id-input" class="target-name" type="text" placeholder="Paste Spotify Client ID" autocomplete="off" aria-label="Spotify Client ID">
+                    <button class="rollback-btn" id="save-spotify-client-id" type="button">Save ID</button>
+                    <button class="text-button" id="reset-spotify-client-id" type="button">Use default</button>
+                  </div>
+                </details>
+              </article>
+              <article class="service-box provider-box">
+                <p class="service-kicker">Apple Music destination</p>
+                <div class="provider-row">
+                  <span class="service-mark apple" aria-hidden="true">♫</span>
+                  <div class="provider-title"><b>Apple Music</b><small id="apple-account">Not connected</small></div>
+                  <a class="connect provider-connect" data-provider="apple" href="#" id="apple-connect">Connect Apple Music ↗</a>
+                </div>
+              </article>
+              <article class="service-box provider-box">
+                <p class="service-kicker">QQ Music source</p>
+                <div class="provider-row">
+                  <span class="service-mark qq" aria-hidden="true">Q</span>
+                  <div class="provider-title"><b>QQ Music</b><small id="qq-account">Official personal API setup needed</small></div>
+                  <a class="connect" href="https://y.qq.com/n/ryqq_v2/qqmusic_skills" target="_blank" rel="noreferrer">API key ↗</a>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="source-playlist-heading">
+            <div class="route-card">
+              <div class="route-field">
+                <label for="source-service">From</label>
+                <select id="source-service">
+                  <option value="youtube">YouTube Music</option>
+                  <option value="spotify">Spotify</option>
+                  <option value="file">Local CSV / JSON file(s)</option>
+                  <option value="qq">QQ Music</option>
+                  <option value="netease">NetEase Cloud Music · paste list</option>
+                </select>
+              </div>
+              <div class="route-arrow" aria-hidden="true">→</div>
+              <div class="route-field">
+                <label for="destination-service">To</label>
+                <select id="destination-service">
+                  <option value="spotify">Spotify</option>
+                  <option value="apple">Apple Music</option>
+                </select>
+              </div>
+              <p class="route-hint" id="destination-hint">Your selected tracks will be added to a new private Spotify playlist.</p>
+            </div>
+
+            <div class="external-source-input" id="file-import" hidden>
+              <label for="local-files-input">Upload playlist CSV or JSON file(s)</label>
+              <div class="import-controls">
+                <input id="local-files-input" type="file" multiple accept=".csv,.json,.txt,.tsv,text/csv,application/json">
+                <button id="load-local-files" class="primary-btn" type="button">Load files <span>→</span></button>
+              </div>
+              <small>Supports multiple files from <code>playlists/csv/*.csv</code>, <code>playlists/json/*.json</code>, multi-playlist <code>sorted_tracks.csv</code>, Google Takeout <code>music library songs.csv</code>, Spotify/Soundiiz CSVs (including ISRC &amp; duration), or plain <code>Title - Artist</code> lists.</small>
+            </div>
+            <div class="external-source-input" id="qq-import" hidden>
+              <label for="qq-playlist-url">QQ Music playlist link or ID</label>
+              <div class="import-controls">
+                <input id="qq-playlist-url" class="target-name" placeholder="Paste a QQ Music playlist link or ID">
+                <button id="load-qq-playlist" class="primary-btn" type="button">Load playlist <span>→</span></button>
+              </div>
+              <small>Uses Tencent Music’s user-bound API key for your personal playlist. QQ playlist writing is not available in this app yet.</small>
+            </div>
+            <div class="external-source-input" id="netease-import" hidden>
+              <label for="netease-playlist-name">NetEase playlist name</label>
+              <input id="netease-playlist-name" class="target-name" maxlength="120" placeholder="My NetEase playlist">
+              <label for="netease-track-list">Paste tracks, one “Title - Artist” per line</label>
+              <textarea id="netease-track-list" class="manual-track-list" placeholder="Song title - Artist name&#10;Another song - Another artist"></textarea>
+              <button id="load-netease-list" class="primary-btn" type="button">Import track list <span>→</span></button>
+              <small>NetEase Cloud Music has no public consumer playlist API available to this app, so you can paste track metadata and transfer reviewed matches to Spotify or Apple Music.</small>
+            </div>
+
+            <div class="selection-head">
+              <div>
+                <p class="step-label"><span>02</span> Import</p>
+                <h2 id="source-playlist-heading">Your YouTube playlists</h2>
+              </div>
+              <div class="selection-tools">
+                <label class="smart-sync-toggle" title="Pre-resolve ISRCs via Deezer before Spotify search and cap searches at 1 query per track"><input id="quota-saver" type="checkbox" checked><span>Quota-saver</span></label>
+                <label class="smart-sync-toggle" title="Update existing playlists of the same name and skip tracks that are already present"><input id="smart-sync" type="checkbox" checked><span>Smart sync</span></label>
+                <button class="text-button" id="enrich-isrcs" type="button" disabled title="Find missing ISRCs &amp; durations via public Deezer catalog (0 Spotify quota)">Pre-tag ISRCs</button>
+                <button class="text-button" id="export-source-csv" type="button" disabled>Backup CSV</button>
+                <button class="text-button" id="refresh-playlists" type="button" disabled>Refresh</button>
+              </div>
+            </div>
+            <p class="field-help">Quota-saver limits catalog searches. Smart sync skips tracks already in a destination playlist of the same name. Pre-tag ISRCs uses the public Deezer catalog and does not spend Spotify quota.</p>
+            <div id="playlist-message" class="empty-state" aria-live="polite">Connect Google to see playlists from your YouTube channel.</div>
+            <div class="playlist-list" id="playlist-list"></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-sort" data-view="sort" hidden>
+          <header class="page-head">
+            <p class="eyebrow">Organize</p>
+            <h1>Sort &amp; Audit</h1>
+            <p class="lede">Find vibe clashes, language mismatches, duplicates, and non-song mixes. Split a playlist before anything is transferred. Built-in rules work with no API key.</p>
+          </header>
+          <div class="context-bar">
+            <span class="context-mark" aria-hidden="true">♫</span>
+            <div>
+              <b data-selected-name>No playlist selected</b>
+              <small data-selected-meta>Select a playlist in Library</small>
+            </div>
+            <button type="button" class="text-button" data-nav="library">Choose in Library</button>
+          </div>
+          <section class="organizer" id="organizer" aria-labelledby="organizer-title">
+            <div class="organizer-copy">
+              <h2 id="organizer-title">Keep one vibe per playlist</h2>
+              <p>Audit reports what does not belong. Smart-sort proposes cohesive playlists, then checks them against vibe-family and language rules before you save or sync.</p>
+              <label class="ai-prompt-label" for="ai-request">Optional sorting rules</label>
+              <textarea id="ai-request" maxlength="1000" placeholder="Example: Keep Afrobeats separate from Bossa Nova and Reggae. Keep vocal languages separate. Keep Techno pure."></textarea>
+              <div class="organizer-actions">
+                <button class="suggest-btn" id="generate-suggestions" type="button" disabled><span aria-hidden="true">✧</span> Smart-sort / split playlist <span class="arrow">→</span></button>
+                <button class="rollback-btn audit-btn" id="audit-playlist" type="button" disabled>Audit vibes &amp; clashes</button>
+              </div>
+              <small class="ai-provider-status" id="ai-provider-status">Checking smart sorting engine…</small>
+              <details class="saved-prefs-panel" id="saved-prefs-panel">
+                <summary><span>Saved account sorting preferences</span><span class="ai-category" id="saved-prefs-badge">Guest</span></summary>
+                <div class="saved-prefs-body" id="saved-prefs-signed-in" hidden>
+                  <label class="ai-prompt-label" for="saved-preferences">Personal rules remembered from the database for <span id="saved-prefs-user">your account</span></label>
+                  <textarea id="saved-preferences" maxlength="8000" rows="6" placeholder="Example: Do not group old European songs together; keep distinct eras separate. Group Chinese-language songs together."></textarea>
+                  <div class="organizer-actions">
+                    <button class="rollback-btn" id="save-preferences" type="button">Save preferences to account</button>
+                    <small class="saved-prefs-status" id="saved-prefs-status">Applied automatically every time you sort or audit.</small>
+                  </div>
+                </div>
+                <div class="saved-prefs-body" id="saved-prefs-guest">
+                  <p class="field-help"><a href="/signin">Sign in</a> to save personal sorting rules to your database profile so every user keeps their own rules separate.</p>
+                </div>
+              </details>
+            </div>
+            <div class="suggestions" id="suggestions" aria-live="polite">
+              <div class="suggestion-empty"><span aria-hidden="true">✧</span><div><b>Smart sorting and vibe audit appear here</b><small>Load any playlist in Library, then audit or split it.</small></div></div>
+            </div>
+            <p class="organizer-note">Built-in taxonomy rules run on your server without an external API call. When an AI provider key is set in <code>.env</code>, Hybrid mode checks every suggested group against vibe-family and language rules before anything is saved or synced.</p>
+          </section>
+        </section>
+
+        <section class="view" id="transfer" data-view="migrate" hidden>
+          <header class="page-head">
+            <p class="eyebrow">Step 4 · Move</p>
+            <h1>Review, then move</h1>
+            <p class="lede">Check matches for the playlist you picked, or send every loaded playlist to a private playlist on <span id="destination-heading">Spotify</span>. Progress and the three-way result (matched, needs review, unmatched) stay on this screen.</p>
+          </header>
+          <div class="context-bar">
+            <span class="context-mark" aria-hidden="true">♫</span>
+            <div>
+              <b data-selected-name>No playlist selected</b>
+              <small data-selected-meta>Select a playlist in Library</small>
+            </div>
+            <button type="button" class="text-button" data-nav="library">Choose in Library</button>
+          </div>
+          <section class="panel migrate-hero">
+            <div class="all-playlists-action">
+              <div>
+                <b>Move your whole library</b>
+                <small id="bulk-action-hint">Transfer all loaded playlists into private destination playlists (smart sync skips duplicates).</small>
+              </div>
+              <button class="primary-btn" id="transfer-all" type="button" disabled>Transfer all playlists <span>→</span></button>
+            </div>
+            <p class="field-help">Smart sync and quota-saver follow the switches in Library. Similar replacements and low-confidence matches are listed in the report so you can see what changed.</p>
+          </section>
+          <section class="panel bulk-transfer" id="bulk-transfer" aria-live="polite">
+            <div class="bulk-transfer-head">
+              <div>
+                <h2>Transfer progress</h2>
+                <small>Playlist results, missing songs, and similar replacements show up here.</small>
+              </div>
+            </div>
+            <div class="move-idle" id="move-idle">
+              <b>Nothing is moving yet</b>
+              <span>Start a transfer to see live progress. When it finishes, matched tracks, tracks that need a look, and unmatched tracks are listed separately.</span>
+            </div>
+            <div class="bulk-progress" id="bulk-progress" hidden>
+              <div class="bulk-progress-track"><span id="bulk-progress-fill"></span></div>
+              <p id="bulk-progress-label">Preparing playlists…</p>
+            </div>
+            <div class="bulk-report" id="bulk-report" hidden></div>
+            <p class="service-note">YouTube’s API may not expose every YouTube Music mix or saved collection. Unmatched tracks are skipped unless you choose a match.</p>
+          </section>
+        </section>
+
+        <section class="view" id="view-history" data-view="history" hidden>
+          <header class="page-head">
+            <p class="eyebrow">Clean up</p>
+            <h1>History</h1>
+            <p class="lede">Resume a saved checkpoint, roll back a Spotify transfer from this session, or reload a previous CSV report.</p>
+          </header>
+          <div class="empty-panel" id="history-empty">
+            <b>No transfers in this session yet</b>
+            <small>Checkpoints and undo actions appear here after you migrate. Apple Music undo is unavailable because MusicKit does not expose playlist deletion.</small>
+          </div>
+          <div class="saved-checkpoints" id="saved-checkpoints" hidden></div>
+          <div class="transfer-history" id="transfer-history" hidden></div>
+          <section class="panel">
+            <h2>Resume from a CSV report</h2>
+            <p class="field-help">Load a song report from an earlier run to review what was added, what was held back, and which playlists to retry.</p>
+            <div class="bulk-resume">
+              <label for="resume-report-file">Choose a CSV report</label>
+              <input id="resume-report-file" type="file" accept=".csv,text/csv">
+            </div>
+          </section>
+        </section>
+
+        <footer class="legal">
+          <span>Made for moving music you already own</span>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/terms.html">Terms</a>
+          <a href="https://www.youtube.com/t/terms" target="_blank" rel="noreferrer">YouTube Terms</a>
+        </footer>
+      </main>
+      <div class="action-bar">
+        <p class="selection-count" id="selection-count">Connect YouTube Music and a destination to get started</p>
+        <div class="action-bar-buttons">
+          <button type="button" class="secondary-btn" data-nav="sort">Sort &amp; audit</button>
+          <button class="primary-btn" id="review-transfer" type="button" disabled>Review track matches <span>→</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="tabbar" aria-label="Primary">
+    <button class="nav-item active" type="button" data-nav="home" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Start
+    </button>
+    <button class="nav-item" type="button" data-nav="library">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      Library
+    </button>
+    <button class="nav-item" type="button" data-nav="sort">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      Sort
+    </button>
+    <button class="nav-item" type="button" data-nav="migrate">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Migrate
+    </button>
+    <button class="nav-item" type="button" data-nav="history">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v4.5l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      History
+    </button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="match-dialog" aria-labelledby="match-title">
+    <p class="step-label"><span>03</span> Review</p>
+    <h2 id="match-title">Track matches</h2>
+    <p id="match-summary">Choose which matches to add. Only selected tracks will be copied.</p>
+    <label class="name-label" for="target-name">Playlist name</label>
+    <input class="target-name" id="target-name" maxlength="100" value="" placeholder="Playlist name">
+    <div class="match-tally" id="match-tally"></div>
+    <div class="match-list" id="match-list"></div>
+    <div class="match-actions">
+      <span id="match-count">0 tracks selected</span>
+      <button class="primary-btn" id="create-playlist" type="button">Create private playlist <span>→</span></button>
+    </div>
+    <div class="transfer-success" id="transfer-success" hidden></div>
+    <button class="dialog-close" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+  </dialog>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title">Please confirm</h2>
+      <p id="confirm-message"></p>
+      <div class="confirm-actions">
+        <button type="submit" class="secondary-btn" value="cancel">Cancel</button>
+        <button type="submit" class="danger-btn" id="confirm-accept" value="confirm">Continue</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://js-cdn.music.apple.com/musickit/v3/musickit.js"></script>
+  <script src="/app.js"></script>
+  <script src="/auth-ui.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.local-playlist-preferences.md
+client_secret*.json
+oauth-client*.json
+*.p8
+spotify-search-cache.json
+data
+scripts
+test
+node_modules
+.git
+.DS_Store

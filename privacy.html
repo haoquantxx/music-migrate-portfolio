@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Privacy Policy · migrate</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="policy-page">
+  <main class="policy">
+    <a class="brand" href="/"><span class="brand-mark">m</span><span>migrate</span></a>
+    <h1>Privacy Policy</h1>
+    <p class="policy-date">Local testing version · November 29, 2026</p>
+    <p>migrate is a local music playlist transfer prototype. This policy explains what it handles when you connect accounts or import track lists.</p>
+
+    <h2>Information used</h2>
+    <p>With your permission, migrate reads playlist names, track titles, artist names, and track identifiers from the YouTube playlist or QQ Music playlist you select. For NetEase Cloud Music, you can paste track metadata into the app. It searches Spotify or Apple Music for possible matches and creates a private destination playlist only after you review and confirm the selected tracks.</p>
+
+    <h2>Optional AI playlist analysis</h2>
+    <p>AI analysis starts only when you choose Analyze selected playlist. The app sends track titles, artist names, source track identifiers, your written organization request, and any saved local sorting preferences to the AI provider configured in your local .env file (OpenAI, Anthropic, or Google Gemini). It does not send music-service access tokens or the QQ API key to the AI provider. The provider may retain or process submitted data under its own terms and privacy policy, and API usage may incur charges. Suggestions do not change a music-service playlist unless you continue through the transfer review.</p>
+
+    <h2>How information is handled</h2>
+    <p>This server keeps Google, Spotify, and Apple Music OAuth tokens in memory. They are cleared when you sign out or the server stops. Apple Music developer tokens are signed on the server from the operator’s private key. The QQ Music API key is sent to Tencent Music’s official API when you load a QQ playlist. When Supabase is configured, your saved playlists, sort results, preferences, checkpoints, and transfer history are stored under your account. The shared song-match cache is not tied to one person. Otherwise that data stays in server memory.</p>
+    <p>You can also create a migrate account with an email and password. The password is sent to Supabase Auth to be checked and is not stored in this app’s database. The browser session is an httpOnly cookie, not a token in page storage. Google, Spotify, and Apple Music sign-in still happens on those services. Requests go to Google/YouTube, Spotify, Apple Music, Tencent Music, Supabase, and—only when you run AI analysis—the AI provider configured for the server. These services handle information under their own policies: <a href="https://policies.google.com/privacy">Google</a>, <a href="https://www.spotify.com/legal/privacy-policy/">Spotify</a>, <a href="https://www.apple.com/legal/privacy/">Apple</a>, <a href="https://supabase.com/privacy">Supabase</a>, and <a href="https://www.tencent.com/en-us/privacy-policy.html">Tencent</a>.</p>
+
+    <h2>Your choices</h2>
+    <p>You can leave AI unconfigured, remove your local preference file or QQ API key, decline account access, disconnect an account, or revoke access in the related account settings. A playlist already created on Spotify or Apple Music remains there until you remove it.</p>
+
+    <h2>Contact</h2>
+    <p>This prototype has no hosted operator or support inbox. For this local build, stop the app to clear its in-memory tokens and data.</p>
+    <p><a href="/">← Back to migrate</a></p>
+  </main>
+</body>
+</html>
